@@ -117,4 +117,23 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="exampleTxt.Text" xml:space="preserve">
+    <value>_______________________________________________________
+ Napa Auto Parts| NAPA Auto Parts - (store code here)
+ 		| (date and time here)|(invoice# here)
+_______________________________________________________
+ SOLD TO: (client name here) |		OCR
+		                |	     (OCR here)
+_______________________________________________________
+PART NUMBER	|DESCRIPTION	|Quantity     |PRICE      |
+		|		|	 |	|
+		|		|	 |	|
+		|		|	 |	|
+		|		|	 |	|
+		|		|	 |	|
+_______________________________________________________
+Subtotal:	TAX:(tax%)	Total:
+_______________________________________________________
+</value>
+  </data>
 </root>
