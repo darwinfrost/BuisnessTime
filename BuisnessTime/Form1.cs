@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace BuisnessTime
 {
@@ -76,8 +77,8 @@ namespace BuisnessTime
             {
                 parts[numParts] = partNumberTxt.Text.PadRight(28) + "|" + descTxt.Text.PadRight(32) + "|" + quantityTxt.Text.PadRight(15)+ "|" + priceTxt.Text+"|"+"\r\n";
                 numParts++;
-                subTotal += double.Parse(priceTxt.Text) * int.Parse(quantityTxt.Text);
-                total = subTotal + (subTotal * tax);
+                subTotal += Math.Round(double.Parse(priceTxt.Text) * int.Parse(quantityTxt.Text), 2);
+                total = Math.Round(subTotal + (subTotal * tax), 2);
                 partNumberTxt.Text = "";
                 descTxt.Text = "";
                 quantityTxt.Text = "";
@@ -107,7 +108,27 @@ namespace BuisnessTime
         private void createBtn_Click(object sender, EventArgs e)
         {
             InvoiceUpdate();
+
+            try
+            {
+                StreamWriter sw = new StreamWriter("Invoice"+invoiceNum.ToString()+".txt");
+                sw.WriteLine(exampleTxt.Text);
+                sw.Close();
+            }
+
+            catch (Exception exep)
+            {
+                Console.WriteLine("Exception: " + exep.Message);
+            }
+            storeCodeTxt.Text = "";
+            storeCode = "";
+            ocrTxt.Text = "";
+            ocr = "";
+            clientNameTxt.Text = "";
+            clientName = "";
+            numParts = 0;
             invoiceNum++;
+            InvoiceUpdate();
         }
     }
 }

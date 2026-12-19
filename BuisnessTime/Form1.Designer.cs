@@ -229,7 +229,7 @@
             this.Controls.Add(this.exampleLbl);
             this.Controls.Add(this.exampleTxt);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "Invoices";
             this.ResumeLayout(false);
             this.PerformLayout();
 
