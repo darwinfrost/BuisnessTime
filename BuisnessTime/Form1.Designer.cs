@@ -86,6 +86,7 @@
             this.storeCodeTxt.Name = "storeCodeTxt";
             this.storeCodeTxt.Size = new System.Drawing.Size(100, 22);
             this.storeCodeTxt.TabIndex = 3;
+            this.storeCodeTxt.TextChanged += new System.EventHandler(this.storeCodeTxt_TextChanged);
             // 
             // storeCodeLbl
             // 
@@ -102,6 +103,7 @@
             this.clientNameTxt.Name = "clientNameTxt";
             this.clientNameTxt.Size = new System.Drawing.Size(100, 22);
             this.clientNameTxt.TabIndex = 5;
+            this.clientNameTxt.TextChanged += new System.EventHandler(this.clientNameTxt_TextChanged);
             // 
             // clientLbl
             // 
@@ -118,6 +120,7 @@
             this.ocrTxt.Name = "ocrTxt";
             this.ocrTxt.Size = new System.Drawing.Size(100, 22);
             this.ocrTxt.TabIndex = 7;
+            this.ocrTxt.TextChanged += new System.EventHandler(this.ocrTxt_TextChanged);
             // 
             // ocrLbl
             // 
