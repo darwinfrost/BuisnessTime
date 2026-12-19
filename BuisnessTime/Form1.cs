@@ -13,9 +13,15 @@ namespace BuisnessTime
     
     public partial class Form1 : Form
     {
-        int invoiceNum;
+        const int MAXPARTS = 50;
+        int invoiceNum, numParts;
         double subTotal, total, tax;
         string invoiceFirst, invoiceSeccond, storeCode, clientName, ocr;
+
+
+
+        string[] parts = new string[MAXPARTS];
+        
 
 
         public Form1()
@@ -23,9 +29,10 @@ namespace BuisnessTime
             InitializeComponent();
             storeCode = "";
             clientName = "";
-            tax = 0;
+            tax = 0.18;
             ocr = "0";
             invoiceNum = 1;
+            numParts = 0;
             subTotal = 0;
             total = 0;
             InvoiceUpdate();
@@ -41,36 +48,65 @@ namespace BuisnessTime
             "                                    |            " + ocr + "\r\n" +
             "________________________________________________\r\n" +
             "PART NUMBER\t|DESCRIPTION\t|Quantity     |PRICE   |\r\n";
+
                         invoiceSeccond = "________________________________________________\n" +
                         "Subtotal: " + subTotal.ToString() + "     TAX: " + tax.ToString() + "%     Total: " + total.ToString() + "\n" +
                         "________________________________________________";
+
+            if (numParts > 0)
+            {
+                string partsTxt = "";
+
+                for (int index = 0; index < numParts; index++)
+                {
+                    partsTxt = partsTxt + parts[index];
+                }
+
+                exampleTxt.Text = invoiceFirst + partsTxt + invoiceSeccond;
+            }
+            else
+            {
+                exampleTxt.Text = invoiceFirst + invoiceSeccond;
+            }
+        }
+
+        private void addBtn_Click(object sender, EventArgs e)
+        {
+            if (partNumberTxt.Text.Length > 0 && quantityTxt.Text.Length > 0 && priceTxt.Text.Length > 0 && numParts < MAXPARTS)
+            {
+                parts[numParts] = partNumberTxt.Text.PadRight(28) + "|" + descTxt.Text.PadRight(32) + "|" + quantityTxt.Text.PadRight(15)+ "|" + priceTxt.Text+"|"+"\r\n";
+                numParts++;
+                subTotal += double.Parse(priceTxt.Text) * int.Parse(quantityTxt.Text);
+                total = subTotal + (subTotal * tax);
+                partNumberTxt.Text = "";
+                descTxt.Text = "";
+                quantityTxt.Text = "";
+                priceTxt.Text = "";
+                InvoiceUpdate();
+            }
         }
 
         private void storeCodeTxt_TextChanged(object sender, EventArgs e)
         {
             storeCode = storeCodeTxt.Text;
             InvoiceUpdate();
-            exampleTxt.Text = invoiceFirst + invoiceSeccond;
         }
 
         private void ocrTxt_TextChanged(object sender, EventArgs e)
         {
             ocr = ocrTxt.Text;
             InvoiceUpdate();
-            exampleTxt.Text = invoiceFirst + invoiceSeccond;
         }
 
         private void clientNameTxt_TextChanged(object sender, EventArgs e)
         {
             clientName = clientNameTxt.Text;
             InvoiceUpdate();
-            exampleTxt.Text = invoiceFirst + invoiceSeccond;
         }
 
         private void createBtn_Click(object sender, EventArgs e)
         {
             InvoiceUpdate();
-            exampleTxt.Text = invoiceFirst + invoiceSeccond;
             invoiceNum++;
         }
     }
